@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodori | Noordspace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              pomodoro: {
+                red: '#D9381E', // Vibrant tomato red
+                blue: '#0047AB', // Royal blue from slides
+                green: '#228B22', // Leaf green
+                cream: '#F5DEB3', // Wheat/Paper background
+                offwhite: '#FDFBF7',
+                dark: '#0a0a0a',
+              }
+            },
+            fontFamily: {
+              sans: ['Helvetica', 'Arial', 'sans-serif'],
+              serif: ['Times New Roman', 'Georgia', 'serif'],
+              mono: ['Courier New', 'monospace'],
+            },
+            animation: {
+              'marquee': 'marquee 25s linear infinite',
+              'marquee-reverse': 'marquee-reverse 25s linear infinite',
+              'spin-slow': 'spin 8s linear infinite',
+            },
+            keyframes: {
+              marquee: {
+                '0%': { transform: 'translateX(0%)' },
+                '100%': { transform: 'translateX(-100%)' },
+              },
+              'marquee-reverse': {
+                '0%': { transform: 'translateX(-100%)' },
+                '100%': { transform: 'translateX(0%)' },
+              },
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #0047AB; /* Deep Blue base */
+        color: #FDFBF7;
+        overflow-x: hidden;
+      }
+      
+      .checkered-bg {
+        background-color: #0047AB;
+        background-image: 
+          linear-gradient(45deg, #FDFBF7 25%, transparent 25%), 
+          linear-gradient(-45deg, #FDFBF7 25%, transparent 25%), 
+          linear-gradient(45deg, transparent 75%, #FDFBF7 75%), 
+          linear-gradient(-45deg, transparent 75%, #FDFBF7 75%);
+        background-size: 60px 60px;
+        background-position: 0 0, 0 30px, 30px -30px, -30px 0px;
+      }
+
+      .raw-border {
+        border: 3px solid #0a0a0a;
+        box-shadow: 6px 6px 0px #0a0a0a;
+      }
+      
+      .brutalist-input {
+        border: 3px solid #FDFBF7;
+        background: transparent;
+        color: #FDFBF7;
+        transition: all 0.2s;
+      }
+      .brutalist-input:focus {
+        background: #FDFBF7;
+        color: #0047AB;
+        outline: none;
+      }
+
+      /* Scrollbar hiding for clean marquees */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
